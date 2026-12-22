@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="أبو طلال - موقع تجاري وألعاب تعليمية بسيطة">
-<title>أبو طلال</title>
+<meta name="description" content="أبو خالد - موقع تجاري وألعاب تعليمية بسيطة">
+<title>أبو خالد</title>
 <style>
 :root{--gold:#b58a32;--gold-dark:#89651e;--cream:#fff9eb;--ink:#29251e;--muted:#716b60;--line:#eee4d1}
 *{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.8}
@@ -50,11 +50,11 @@ footer{color:#c1b69f;border-top-color:#6b542b}
 </style>
 </head>
 <body>
-<div id="welcomeScreen"><div class="welcome-card"><div class="welcome-rule"></div><h1 class="welcome-title">أبو طلال</h1><button class="welcome-button" type="button" onclick="enterSite()">ابدأ</button></div></div>
+<div id="welcomeScreen"><div class="welcome-card"><div class="welcome-rule"></div><h1 class="welcome-title">أبو خالد</h1><button class="welcome-button" type="button" onclick="enterSite()">ابدأ</button></div></div>
 <div id="siteContent">
-<header><nav class="wrap"><a class="logo" href="#">أبو طلال</a><div class="navlinks"><a href="#games">الألعاب</a><a href="#about">عن الموقع</a></div><a class="btn" href="#games">ابدأ اللعب</a></nav></header>
+<header><nav class="wrap"><a class="logo" href="#">أبو خالد</a><div class="navlinks"><a href="#games">الألعاب</a><a href="#about">عن الموقع</a></div><a class="btn" href="#games">ابدأ اللعب</a></nav></header>
 <main>
-<section class="hero"><div class="wrap"><p class="gold"><b>أهلاً وسهلاً بك</b></p><h1>موقع <span class="gold">أبو طلال</span></h1><p class="muted">العب وتعلّم واستمتع! اختر لعبتك المفضلة من الأسفل.</p><a class="btn" href="#games">اكتشف الألعاب</a></div></section>
+<section class="hero"><div class="wrap"><p class="gold"><b>أهلاً وسهلاً بك</b></p><h1>موقع <span class="gold">أبو خالد</span></h1><p class="muted">العب وتعلّم واستمتع! اختر لعبتك المفضلة من الأسفل.</p><a class="btn" href="#games">اكتشف الألعاب</a></div></section>
 <section id="games" class="wrap"><h2 class="sectionhead">الألعاب</h2><p class="center muted">اختر لعبة وابدأ التحدي.</p><div class="cards">
 <article class="card"><div class="gameicon">📚</div><h3>ركن القصص</h3><p class="muted">اقرأ قصصاً قصيرة ممتعة فيها مغامرات وعبر جميلة.</p><button class="btn" onclick="showGame('stories')">اقرأ القصص</button></article>
 <article class="card"><div class="gameicon">🎨</div><h3>مساحة الرسم</h3><p class="muted">ارسم بحرية، اختر الألوان، وامسح أو نزّل رسومتك.</p><button class="btn" onclick="showGame('draw')">افتح الرسم</button></article>
@@ -69,8 +69,8 @@ footer{color:#c1b69f;border-top-color:#6b542b}
 <div id="memoryPanel" class="gamebox" hidden><p>اقلب بطاقتين وحاول تلاقي الصور المتطابقة!</p><div class="stats"><span>المحاولات: <b id="memoryMoves">0</b></span><span>الأزواج: <b id="memoryPairs">0</b> / 8</span></div><div id="memoryGrid" class="memory-grid" aria-label="بطاقات لعبة الذاكرة"></div><p id="memoryMessage" aria-live="polite">اختر بطاقتين للبدء.</p><div class="gamecontrols"><button class="btn" id="restartMemory" type="button">إعادة اللعبة</button></div></div>
 <div id="lettersPanel" class="gamebox" hidden><p>اختر الحرف الذي تسمعه أو تراه في السؤال:</p><div class="letter" id="questionLetter">أ</div><div class="letterchoices" id="letterChoices"></div><p id="letterFeedback" aria-live="polite">اختر الإجابة الصحيحة.</p><p>الإجابات الصحيحة: <b id="letterScore">0</b></p><button class="btn" onclick="nextLetter()">سؤال جديد</button></div>
 </section>
-<section id="about" class="center"><div class="wrap"><h2 class="sectionhead">عن أبو طلال</h2><p class="muted">مساحة ممتعة للألعاب والتعلّم بتصميم أسود وذهبي.</p></div></section>
-</main><footer>© <span id="year"></span> أبو طلال</footer>
+<section id="about" class="center"><div class="wrap"><h2 class="sectionhead">عن أبو خالد</h2><p class="muted">مساحة ممتعة للألعاب والتعلّم بتصميم أسود وذهبي.</p></div></section>
+</main><footer>© <span id="year"></span> أبو خالد</footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 function enterSite(){document.getElementById('welcomeScreen').style.display='none';document.getElementById('siteContent').style.display='block';window.scrollTo(0,0);}
