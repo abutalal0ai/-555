@@ -284,7 +284,8 @@ function refreshProgressHub(){
  put('dailyChallengeText','تحدي اليوم: العب أي لعبة واجمع نقاطاً، ثم استلم مكافأتك مرة واحدة اليوم.');const claim=document.getElementById('dailyClaimBtn');if(claim){claim.disabled=claimed;claim.textContent=claimed?'تم استلام مكافأة اليوم':'استلام مكافأة اليوم';}put('dailyStatus',claimed?'أحسنت! عد غداً لتحدٍ جديد.':'المكافأة متاحة اليوم مرة واحدة.');
 }
 function claimDailyChallenge(){const today=new Date().toISOString().slice(0,10);if(localStorage.getItem('abuKhalidDailyClaim')===today)return;localStorage.setItem('abuKhalidDailyClaim',today);addPoints(30);refreshProgressHub();}
-\nconst gifts=[{name:'الجائزة الأولى 🥇',cost:1000},{name:'الجائزة الثانية 🥈',cost:500},{name:'الجائزة الثالثة 🥉',cost:100}];
+
+const gifts=[{name:'الجائزة الأولى 🥇',cost:1000},{name:'الجائزة الثانية 🥈',cost:500},{name:'الجائزة الثالثة 🥉',cost:100}];
 function readData(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}}
 function saveProfile(){const name=document.getElementById('playerName').value.trim()||'لاعب';localStorage.setItem('abuKhalidPlayer',name);const file=document.getElementById('playerPhoto').files[0];if(file){if(file.size>1500000){alert('اختر صورة أصغر من 1.5 ميغابايت');return;}const reader=new FileReader();reader.onload=()=>{localStorage.setItem('abuKhalidAvatar',reader.result);refreshCommunity();};reader.readAsDataURL(file);}else refreshCommunity();}
 function refreshCommunity(){const name=localStorage.getItem('abuKhalidPlayer')||'لاعب جديد';document.getElementById('profileDisplay').textContent=name;document.getElementById('playerName').value=name==='لاعب جديد'?'':name;document.getElementById('communityPoints').textContent=totalPoints;const avatar=localStorage.getItem('abuKhalidAvatar');if(avatar)document.getElementById('profileAvatar').src=avatar;
