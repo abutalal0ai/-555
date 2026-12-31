@@ -126,7 +126,17 @@ footer{color:#c1b69f;border-top-color:#6b542b}
 <div id="lettersPanel" class="gamebox" hidden><p>اختر الحرف الذي تسمعه أو تراه في السؤال:</p><div class="letter" id="questionLetter">أ</div><div class="letterchoices" id="letterChoices"></div><p id="letterFeedback" aria-live="polite">اختر الإجابة الصحيحة.</p><p>الإجابات الصحيحة: <b id="letterScore">0</b></p><button class="btn" onclick="nextLetter()">سؤال جديد</button></div>
 </section>
 <section class="wrap center"><div class="card"><h2 class="sectionhead">🏆 رصيدك ومستواك</h2><p>النقاط: <b id="pointsTotal">0</b> — المستوى: <b id="levelTotal">1</b></p><p class="muted">اجمع النقاط من الألعاب والتحديات المختلفة.</p></div></section>
-<section id="community" class="wrap"><h2 class="sectionhead">👤 حسابك ومجتمع اللاعبين</h2>
+
+<section id="progressHub" class="wrap">
+<h2 class="sectionhead">🌟 رحلتك في أبو خالد</h2>
+<p class="center muted">اجمع الخبرة، افتح الميداليات، وخصص شخصيتك!</p>
+<div class="cards">
+<div class="card"><h3>⭐ المستوى والخبرة</h3><p>المستوى: <b id="hubLevel">1</b> — الخبرة: <b id="hubXP">0</b> XP</p><div style="height:12px;background:#eee4d1;border-radius:20px;overflow:hidden"><div id="xpBar" style="height:100%;width:0%;background:var(--gold);border-radius:20px"></div></div><p class="muted" id="xpNext">تحتاج 50 خبرة للمستوى التالي.</p></div>
+<div class="card"><h3>🏅 إنجازات وميداليات</h3><div id="achievementList" class="letterchoices"></div></div>
+<div class="card"><h3>🛍️ متجر الشخصيات والأزياء</h3><p class="muted">اشترِ شخصية بالنقاط ثم اخترها لتظهر في حسابك.</p><div id="characterShop" class="letterchoices"></div><p id="shopMessage" aria-live="polite"></p></div>
+<div class="card"><h3>📅 تحدي اليوم</h3><p id="dailyChallengeText">اجمع نقاطاً واستمتع بالتحدي!</p><p>المكافأة: <b>30 نقطة</b></p><button class="btn" id="dailyClaimBtn" onclick="claimDailyChallenge()">استلام مكافأة اليوم</button><p class="muted" id="dailyStatus"></p></div>
+</div></section>
+\n<section id="community" class="wrap"><h2 class="sectionhead">👤 حسابك ومجتمع اللاعبين</h2>
 <div class="card social-panel"><div class="profile-row"><img id="profileAvatar" class="avatar" alt="صورتك الشخصية" src="https://placehold.co/100x100/242018/e0bd70?text=Player"><div><h3 id="profileDisplay">لاعب جديد</h3><p class="muted">رصيدك: <b id="communityPoints">0</b> نقطة</p></div></div>
 <p><label>اسم اللاعب <input class="field" id="playerName" maxlength="24" placeholder="اكتب اسمك"></label></p><p><label>صورتك <input class="field" id="playerPhoto" type="file" accept="image/*"></label></p><button class="btn" onclick="saveProfile()">حفظ الحساب</button><p class="muted">الحساب محفوظ على هذا الجهاز فقط.</p></div>
 <div class="card social-panel"><h3>🏆 لوحة المتصدرين</h3><ol id="leaderboard"></ol><p class="muted">النتائج تظهر على هذا الجهاز فقط.</p></div>
@@ -141,7 +151,7 @@ function showGame(which){document.getElementById('playarea').hidden=false;['snak
 
 // نظام النقاط
 let totalPoints=Number(localStorage.getItem('abuKhalidPoints')||0);
-function addPoints(n){totalPoints+=n;localStorage.setItem('abuKhalidPoints',totalPoints);document.getElementById('pointsTotal').textContent=totalPoints;document.getElementById('levelTotal').textContent=Math.floor(totalPoints/50)+1;}
+function addPoints(n){totalPoints=Math.max(0,totalPoints+n);localStorage.setItem('abuKhalidPoints',totalPoints);document.getElementById('pointsTotal').textContent=totalPoints;document.getElementById('levelTotal').textContent=Math.floor(totalPoints/50)+1;if(typeof refreshProgressHub==='function')refreshProgressHub();if(typeof refreshCommunity==='function')refreshCommunity();}
 document.getElementById('pointsTotal').textContent=totalPoints;document.getElementById('levelTotal').textContent=Math.floor(totalPoints/50)+1;
 const puzzles=[{q:'ما الشيء الذي له أسنان ولا يعض؟',a:'المشط',o:['المشط','الكتاب','القلم']},{q:'ما الشيء الذي كلما أخذت منه كبر؟',a:'الحفرة',o:['البحر','الحفرة','الجبل']},{q:'له عين ولا يرى، ما هو؟',a:'الإبرة',o:['الإبرة','الطائر','الباب']},{q:'ما الشيء الذي نكسره قبل أن نستخدمه؟',a:'البيضة',o:['الزجاج','البيضة','القلم']}];
 let puzzleIndex=0,puzzleDone=false;
@@ -259,7 +269,22 @@ function submitExtraInput(){if(extraLocked)return;answerExtra(document.getElemen
 
 newGuess();newTyping();resetRPS();
 
-const gifts=[{name:'الجائزة الأولى 🥇',cost:1000},{name:'الجائزة الثانية 🥈',cost:500},{name:'الجائزة الثالثة 🥉',cost:100}];
+
+const playerCharacters=[{id:'default',name:'المغامر',icon:'🧑‍🚀',cost:0},{id:'ninja',name:'النينجا',icon:'🥷',cost:80},{id:'king',name:'الملك',icon:'🤴',cost:150},{id:'robot',name:'الروبوت',icon:'🤖',cost:220},{id:'dragon',name:'التنين',icon:'🐉',cost:350},{id:'wizard',name:'الساحر',icon:'🧙',cost:450}];
+const medals=[{id:'first',name:'بداية الرحلة',icon:'🌱',test:p=>p>=1,desc:'اجمع أول نقطة'},{id:'hundred',name:'جامع النقاط',icon:'💯',test:p=>p>=100,desc:'اجمع 100 نقطة'},{id:'fivehundred',name:'نجم الألعاب',icon:'🌟',test:p=>p>=500,desc:'اجمع 500 نقطة'},{id:'thousand',name:'أسطورة أبو خالد',icon:'👑',test:p=>p>=1000,desc:'اجمع 1000 نقطة'},{id:'level5',name:'خبير التحديات',icon:'🏆',test:p=>Math.floor(p/50)+1>=5,desc:'وصل إلى المستوى الخامس'}];
+function refreshProgressHub(){
+ const level=Math.floor(totalPoints/50)+1,xp=totalPoints%50;
+ const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+ put('hubLevel',level);put('hubXP',totalPoints);put('xpNext',xp+' / 50 خبرة للمستوى التالي');const bar=document.getElementById('xpBar');if(bar)bar.style.width=(xp/50*100)+'%';
+ const earned=readData('abuKhalidMedals');medals.forEach(m=>{if(m.test(totalPoints)&&!earned.includes(m.id))earned.push(m.id);});localStorage.setItem('abuKhalidMedals',JSON.stringify(earned));
+ const list=document.getElementById('achievementList');if(list){list.innerHTML='';medals.forEach(m=>{const d=document.createElement('div');d.className='card';d.style.padding='10px';d.innerHTML='<b></b><br><small></small>';d.querySelector('b').textContent=(earned.includes(m.id)?m.icon+' ':'🔒 ')+m.name;d.querySelector('small').textContent=m.desc;list.appendChild(d);});}
+ const owned=readData('abuKhalidOwned');if(!owned.includes('default'))owned.push('default');localStorage.setItem('abuKhalidOwned',JSON.stringify(owned));
+ const shop=document.getElementById('characterShop');if(shop){shop.innerHTML='';playerCharacters.forEach(ch=>{const row=document.createElement('div');row.className='card';row.style.padding='10px';const title=document.createElement('b');title.textContent=ch.icon+' '+ch.name+' — '+(ch.cost?ch.cost+' نقطة':'مجانية');const btn=document.createElement('button');btn.className='btn';btn.style.marginRight='8px';const active=localStorage.getItem('abuKhalidCharacter')||'default';btn.textContent=active===ch.id?'مجهزة':owned.includes(ch.id)?'تجهيز': 'شراء';btn.disabled=active===ch.id;btn.onclick=()=>{if(owned.includes(ch.id)){localStorage.setItem('abuKhalidCharacter',ch.id);}else if(totalPoints>=ch.cost){addPoints(-ch.cost);owned.push(ch.id);localStorage.setItem('abuKhalidOwned',JSON.stringify(owned));localStorage.setItem('abuKhalidCharacter',ch.id);document.getElementById('shopMessage').textContent='تم شراء '+ch.name+' وتجهيزها!';}else{document.getElementById('shopMessage').textContent='نقاطك لا تكفي لشراء هذه الشخصية.';}refreshProgressHub();refreshCommunity();};row.append(title,btn);shop.appendChild(row);});}
+ const today=new Date().toISOString().slice(0,10),claimed=localStorage.getItem('abuKhalidDailyClaim')===today;
+ put('dailyChallengeText','تحدي اليوم: العب أي لعبة واجمع نقاطاً، ثم استلم مكافأتك مرة واحدة اليوم.');const claim=document.getElementById('dailyClaimBtn');if(claim){claim.disabled=claimed;claim.textContent=claimed?'تم استلام مكافأة اليوم':'استلام مكافأة اليوم';}put('dailyStatus',claimed?'أحسنت! عد غداً لتحدٍ جديد.':'المكافأة متاحة اليوم مرة واحدة.');
+}
+function claimDailyChallenge(){const today=new Date().toISOString().slice(0,10);if(localStorage.getItem('abuKhalidDailyClaim')===today)return;localStorage.setItem('abuKhalidDailyClaim',today);addPoints(30);refreshProgressHub();}
+\nconst gifts=[{name:'الجائزة الأولى 🥇',cost:1000},{name:'الجائزة الثانية 🥈',cost:500},{name:'الجائزة الثالثة 🥉',cost:100}];
 function readData(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}}
 function saveProfile(){const name=document.getElementById('playerName').value.trim()||'لاعب';localStorage.setItem('abuKhalidPlayer',name);const file=document.getElementById('playerPhoto').files[0];if(file){if(file.size>1500000){alert('اختر صورة أصغر من 1.5 ميغابايت');return;}const reader=new FileReader();reader.onload=()=>{localStorage.setItem('abuKhalidAvatar',reader.result);refreshCommunity();};reader.readAsDataURL(file);}else refreshCommunity();}
 function refreshCommunity(){const name=localStorage.getItem('abuKhalidPlayer')||'لاعب جديد';document.getElementById('profileDisplay').textContent=name;document.getElementById('playerName').value=name==='لاعب جديد'?'':name;document.getElementById('communityPoints').textContent=totalPoints;const avatar=localStorage.getItem('abuKhalidAvatar');if(avatar)document.getElementById('profileAvatar').src=avatar;
